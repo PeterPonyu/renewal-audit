@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "renewal-audit"
+version = "1.0.0"
+description = "Carry the error limits of an object detector over to its successor: a threshold without labels, a proof with few"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Zeyu Fu" }]
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+renewal-audit = "renewal_audit.__main__:main"
+
+[tool.setuptools]
+packages = ["renewal_audit"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "-q -p no:cacheprovider"
