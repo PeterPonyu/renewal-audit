@@ -81,6 +81,6 @@ Unpack `source_data.zip` from https://doi.org/10.6084/m9.figshare.35492716 in th
 | `python -m reproduce.audits` | repeats 1,560 audits image by image |
 | `python -m reproduce.projects` | repeats the count of public projects that replace their detector; needs the GitHub command line tool, signed in |
 
-Images, annotations and weights are not included: [COCO](https://cocodataset.org) 2017, [DOTA](https://captain-whu.github.io/DOTA/dataset.html) 1.0, [DIOR-R](https://gcheng-nwpu.github.io/) and [COCO-O](https://github.com/alibaba/easyrobust/tree/main/benchmarks/coco_o).
+Images, annotations and weights are not included. They come from their owners: [COCO](https://cocodataset.org) 2017, [COCO-O](https://github.com/alibaba/easyrobust/tree/main/benchmarks/coco_o), [BDD100K](https://github.com/SysCV/bdd100k-models), [DIOR-R](https://gcheng-nwpu.github.io/) and [DOTA](https://captain-whu.github.io/DOTA/dataset.html) 1.0.
 
 `python -m pytest` runs the tests. The code is under the MIT licence, the source data under CC BY 4.0. Please cite the entry in `CITATION.cff`.

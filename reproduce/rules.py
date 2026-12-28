@@ -22,6 +22,7 @@ SETS = {
     "toyolo": ("coco", "sets.json"),
     "withinyolo": ("coco", "sets_yolo.json"),
     "fromyolo": ("coco", "sets_yolo.json"),
+    "bdd": ("bdd", "sets.json"),
     "dior": ("dior", "sets.json"),
     "dota": ("dota", "sets.json"),
     "yolo": ("yolo", "sets.json"),
