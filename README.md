@@ -2,7 +2,7 @@
 
 Replace an object detector and keep its limits on wrong boxes and missed objects.
 
-1. **The threshold, without labels.** Keep the number of boxes, not the score threshold.
+1. **The threshold, without labels.** Set the score threshold so that the new detector returns as many boxes as the old one.
 2. **The proof, with few labels.** A short audit draws images at random and stops as soon as it can decide. A detector that breaks a limit is renewed with at most the probability that you allow, 5% by default.
 
 Python 3.9 or later, NumPy and SciPy. Run the commands in this folder, or install it with `pip install .`.
@@ -31,7 +31,7 @@ python -m renewal_audit audit --truth example/truth.json --new example/new.json 
 renewed at threshold 0.675 after 50 labelled images
 ```
 
-The old threshold would not have passed:
+The same audit at the old threshold:
 
 ```
 python -m renewal_audit audit --truth example/truth.json --new example/new.json --threshold 0.45
@@ -69,7 +69,7 @@ for image in drawn_at_random:                                   # label it, then
 print(audit.decision, audit.threshold, audit.labels, audit.why)
 ```
 
-The guarantee needs images drawn at random, and limits, `delta`, thresholds and the matching rule fixed before the first label. It covers one audit, not repeated attempts.
+The guarantee needs images drawn at random, and limits, `delta`, thresholds and the matching rule fixed before the first label. It covers one audit, so run one for each new detector.
 
 ## Recompute the results
 
